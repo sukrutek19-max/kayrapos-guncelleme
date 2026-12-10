@@ -30,8 +30,8 @@ function range(key=range34){const t=new Date();t.setHours(12,0,0,0);const a=new 
 const chosen=()=>branches.find(b=>b.id===branchId),editable=k=>!!chosen()?.online&&!!chosen()?.permissions?.[k];
 function branchOptions(all=true){return (all?'<option value="all">Tüm şubeler</option>':'<option value="all">Şube seçin</option>')+branches.map(b=>`<option value="${esc(b.id)}" ${b.id===branchId?'selected':''}>${esc(b.name)}${b.online?'':' · çevrimdışı'}</option>`).join('')}
 function status(b){if(b.license&&!b.license.valid)return `<span class="pill off">${b.license.status==='expired'?'Süre doldu':b.license.status==='revoked'?'Lisans iptal':'Lisans onayı gerekli'}</span>`;return `<span class="pill ${b.online?'':'off'}">${b.online?'● Bağlı':b.paired?'○ Çevrimdışı':'○ Eşleşmedi'}</span>`}
-const PAGES34={home:'KAYRAPOS PATRON',summary:'Satış Özeti',days:'Son 14 Gün',compare:'Şube Karşılaştır',products:'Ürün & Fiyat',stock:'Stoklar',scan:'Barkod ile Fiyat',branches:'Şubelerim',reports:'Satış Özeti'};
-const REPORT_PAGES=['home','summary','compare','reports'],BRANCH_PAGES=['products','stock','scan'];
+const PAGES34={home:'KAYRAPOS PATRON',summary:'Satış Özeti',sold:'Satılan Ürünler',days:'Son 14 Gün',compare:'Şube Karşılaştır',products:'Ürün & Fiyat',stock:'Stoklar',scan:'Barkod ile Fiyat',branches:'Şubelerim',reports:'Satış Özeti'};
+const REPORT_PAGES=['home','summary','sold','compare','reports'],BRANCH_PAGES=['products','stock','scan'];
 function title(){if(FG&&page==='scan')return 'KAYRAPOS FİYAT GÖR';return PAGES34[page]||'KAYRAPOS PATRON'}
 const kpi34=(label,value,cls='')=>`<div class="p-kpi ${cls}"><span>${esc(label)}</span><b>${value}</b></div>`;
 const bars34=(rows,fmt=money)=>{const max=Math.max(1,...rows.map(r=>r.v));return `<div class="p-bars">${rows.map(r=>`<div class="p-bar"><div class="l"><b>${esc(r.l)}</b><span>${fmt(r.v)}${r.s?' · '+esc(r.s):''}</span></div><i style="width:${Math.max(2,Math.round(r.v/max*100))}%"></i></div>`).join('')||'<p class="k-help">Bu dönemde kayıt yok.</p>'}</div>`};
@@ -53,10 +53,11 @@ async function render(){
  const r2=await request('/products?branchId='+encodeURIComponent(branchId));if(stamp!==renderEpoch)return;products=r2.products;if(r2.branch)branches=branches.map(b=>b.id===r2.branch.id?{...r2.branch,license:b.license}:b);page==='scan'?renderScan():page==='stock'?renderStock():renderProducts();
  }catch(e){products=[];report=null;if(stamp!==renderEpoch||currentEpoch!==epoch)return;$('content').innerHTML=`<section class="k-card"><h2>Bağlantı kurulamadı</h2><p class="k-err" role="alert">${esc(e.message)}</p><button class="k-btn block" id="retry">Tekrar dene</button></section>`;$('retry').onclick=render}
 }
-const TILES34=[['summary','Satış Özeti','reports'],['days','Son 14 Gün','history'],['compare','Şube Karşılaştır','compare'],['products','Ürün & Fiyat','products'],['stock','Stoklar','stock'],['low','Kritik Stok','alert'],['scan','Barkod Fiyat','scan'],['history','İşlem Geçmişi','history'],['branches','Şubelerim','branches']];
+const TILES34=[['summary','Satış Özeti','reports'],['sold','Satılan Ürünler','products'],['days','Son 14 Gün','history'],['compare','Şube Karşılaştır','compare'],['products','Ürün & Fiyat','products'],['stock','Stoklar','stock'],['low','Kritik Stok','alert'],['scan','Barkod Fiyat','scan'],['history','İşlem Geçmişi','history'],['branches','Şubelerim','branches']];
 function navigate84(target){if(target==='history'){showHistory();return}if(target==='low'){stockEntry84='low';page='stock'}else page=target;render()}
 function freshness34(){const sel=branchId==='all'?branches:[chosen()].filter(Boolean);return `<p class="k-help r-fresh"><span class="live-dot84 ${report&&report.complete?'':'stale'}"></span>${sel.filter(b=>b.online).length}/${sel.length} şube bağlı · ${report&&report.complete?'son aktarılan kayıtlar':'eksik / çevrimdışı şube verisi'}</p>`}
 function renderReports(){
+ if(page==='sold'){renderSold75();return}
  const t=report.totals,none=!branches.length,sel=branchId==='all'?branches:[chosen()].filter(Boolean),low=sel.reduce((n,b)=>n+(b.lowStock||0),0);
  if(page==='home'){
   $('content').innerHTML=none?`<section class="k-card r-empty"><div class="r-emptyic">${icon('branches')}</div><h2>İlk şubenizi bağlayın</h2><p class="k-help">Kasanızdaki ürünleri, stokları ve satışları tek ekrandan yönetin.</p><button class="k-btn primary block" id="firstBranch">Şube ekle</button></section>`:`<div class="p-hero"><div class="a">${kpi34('Ciro',money(t.total/100))}${kpi34('Fiş',count(t.count))}</div><div class="b">${kpi34('Nakit',money(t.cash/100),'cash')}${kpi34('Kart',money(t.card/100),'card')}</div><div class="b">${kpi34('Veresiye',money(t.credit/100),'open')}<button class="p-kpi r-kpibtn" id="critical84"><span>Kritik stok</span><b class="${low?'r-low':''}">${count(low)} ürün</b></button></div></div><div class="p-tiles">${TILES34.map(([k,l,ic])=>`<button data-launch84="${k}">${icon(ic)}<span>${l}</span></button>`).join('')}</div>${freshness34()}`;
@@ -146,3 +147,25 @@ function renderStock(){
 /* Play sürümü: güncellemeler Google Play üzerinden yapılır. */
 
 function deleteAccountInfo(){modal('Hesap silme talebi',`<p>Patron hesabınızın ve bu hesaba bağlı şube bağlantılarının silinmesini isteyebilirsiniz.</p><div class="card"><div class="kv"><span>Hesap</span><b>${esc(owner.username)}</b></div><div class="kv"><span>Silinecekler</span><b>Hesap, şube bağlantıları, aktarılan rapor ve ürün özetleri</b></div><div class="kv"><span>Silinmeyenler</span><b>Kasadaki (bilgisayardaki) ürün ve satış kayıtları</b></div></div><p style="margin-top:14px">Talebinizi <b>${esc(SUPPORT_EMAIL)}</b> adresine kullanıcı adınızla birlikte gönderin veya <b>https://sukrutek19-max.github.io/kayrapos-guncelleme/hesap-silme.html</b> sayfasındaki adımları izleyin. Talep en geç 30 gün içinde tamamlanır.</p><p class="muted" style="font-size:12px;margin-top:10px">Silmeden önce şubelerinizi Şubeler bölümünden kaldırabilirsiniz.</p>`)}
+
+// 27.75: Satılan ürünler — Patron merkezinin /reports yanıtındaki "products" listesi (seçili tarih ve şubeler toplamı; tutar kuruş).
+const sold75={q:'',sort:'total',cat:'',limit:100};
+function renderSold75(){
+ const list=Array.isArray(report&&report.products)?report.products:null;
+ if(!list){$('content').innerHTML=`${freshness34()}<section class="k-card r-empty"><div class="r-emptyic">${icon('products')}</div><h2>Ürün satışları henüz gelmiyor</h2><p class="k-help">Ürün bazında satışları görmek için kasada <b>KayraPOS 27.75</b> veya üstü kurulu olmalı ve Patron merkezi güncellenmiş olmalı. Kasa güncellendikten sonra birkaç dakika içinde burada görünür.</p></section>`;return}
+ const cats=[...new Set(list.map(x=>x.category||'Diğer'))].sort((a,b)=>a.localeCompare(b,'tr'));
+ const sumT=list.reduce((a,x)=>a+Number(x.total||0),0);
+ $('content').innerHTML=`${freshness34()}<div class="p-grid">${kpi34('Ürün satışı',money(sumT/100))}${kpi34('Satılan çeşit',count(list.length))}</div>
+ <div class="s75-tools"><label class="s75-q">${icon('search')}<input id="s75Q" type="search" placeholder="Ürün ara" value="${esc(sold75.q)}"></label>
+ <select id="s75Sort" aria-label="Sıralama"><option value="total">Tutara göre</option><option value="qty">Miktara göre</option><option value="name">Ada göre</option></select>
+ ${cats.length>1?`<select id="s75Cat" aria-label="Kategori"><option value="">Tüm kategoriler</option>${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>`:''}</div>
+ <section class="k-card"><div class="k-list" id="s75List"></div><button class="k-btn block" id="s75More" hidden>Daha fazla göster</button></section>`;
+ $('s75Sort').value=sold75.sort;if($('s75Cat'))$('s75Cat').value=sold75.cat;
+ const draw=()=>{const q=sold75.q.toLocaleLowerCase('tr-TR').trim();let l=list.filter(x=>(!sold75.cat||(x.category||'Diğer')===sold75.cat)&&(!q||String(x.name).toLocaleLowerCase('tr-TR').includes(q)));
+  l=l.slice().sort((a,b)=>sold75.sort==='qty'?Number(b.qty)-Number(a.qty):sold75.sort==='name'?String(a.name).localeCompare(String(b.name),'tr'):Number(b.total)-Number(a.total));
+  const max=Math.max(1,...l.map(x=>Number(x.total)));
+  $('s75List').innerHTML=l.slice(0,sold75.limit).map((x,i)=>`<div class="k-row s75-row"><span class="ic"><b>${i+1}</b></span><div class="tx"><b>${esc(x.name)}</b><small>${count(x.qty)} ${esc(x.unit||'Adet')} · ${esc(x.category||'Diğer')}${sumT?` · %${(Number(x.total)/sumT*100).toLocaleString('tr-TR',{maximumFractionDigits:1})}`:''}</small><i class="s75-bar" style="width:${Math.max(2,Number(x.total)/max*100).toFixed(1)}%"></i></div><span class="rt">${money(Number(x.total)/100)}</span></div>`).join('')||'<p class="k-help">Bu dönemde eşleşen ürün yok.</p>';
+  $('s75More').hidden=l.length<=sold75.limit;};
+ $('s75Q').oninput=e=>{sold75.q=e.target.value;sold75.limit=100;draw()};$('s75Sort').onchange=e=>{sold75.sort=e.target.value;draw()};if($('s75Cat'))$('s75Cat').onchange=e=>{sold75.cat=e.target.value;sold75.limit=100;draw()};
+ $('s75More').onclick=()=>{sold75.limit+=200;draw()};draw();
+}
