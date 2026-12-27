@@ -80,11 +80,83 @@
   "dugme": "APK indir"
  },
  {
+  "id": "randevu",
+  "tur": "Seçili uygulamalar",
+  "ad": "Randevu Sistemi",
+  "ne": "Takvim, müşteri, kasa ve rapor. Randevu Sistemi ile Randevu Defteri birleşti",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/randevu/"
+ },
+ {
+  "id": "maas",
+  "tur": "Seçili uygulamalar",
+  "ad": "Maaş Takip",
+  "ne": "Personel maaşı, mesai, avans ve ödeme",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/maas/"
+ },
+ {
+  "id": "teknik-servis",
+  "tur": "Seçili uygulamalar",
+  "ad": "Teknik Servis",
+  "ne": "Cihaz kabul, onarım, tahsilat ve teslim",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/servis/"
+ },
+ {
+  "id": "telefon-servis",
+  "tur": "Seçili uygulamalar",
+  "ad": "Telefon Servis",
+  "ne": "Telefon onarım takibi, IMEI ve tahsilat",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/telefon/"
+ },
+ {
+  "id": "ortak-medya",
+  "tur": "Seçili uygulamalar",
+  "ad": "Ortak Medya",
+  "ne": "Telefondan bilgisayara fotoğraf, video ve dosya aktarma",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/medya/"
+ },
+ {
   "id": "gorevler",
-  "tur": "Web uygulaması",
-  "ad": "KayraPOS Görevler",
+  "tur": "Seçili uygulamalar",
+  "ad": "Görevler",
   "ne": "Ekip işleri, eksikler, hatırlatmalar ve duyurular",
   "tarih": "2026-12-28",
   "link": "https://kayrapos-gorev.web.app/"
+ },
+ {
+  "id": "depo",
+  "tur": "Seçili uygulamalar",
+  "ad": "Depo Yönetimi",
+  "ne": "Mal kabul, raflar, dükkana sevk ve stok",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/depo/"
+ },
+ {
+  "id": "aile",
+  "tur": "Seçili uygulamalar",
+  "ad": "Aile Kasası",
+  "ne": "Kişiye özel, şifreli belge kasası. Herkes yalnız kendi kasasını görür",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/aile/"
+ },
+ {
+  "id": "itiraf",
+  "tur": "Seçili uygulamalar",
+  "ad": "İtiraf Kutusu",
+  "ne": "İsimsiz itiraf sayfası. Gelenler yönetici onayından sonra yayınlanır",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/itiraf/"
+ },
+ {
+  "id": "hepsi",
+  "tur": "Seçili uygulamalar",
+  "ad": "Bütün uygulamalar",
+  "ne": "Tek girişle hepsinin listesi",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/uygulamalar/"
  }
 ]
