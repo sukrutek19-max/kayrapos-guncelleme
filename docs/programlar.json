@@ -1,0 +1,90 @@
+[
+ {
+  "id": "kayrapos",
+  "tur": "Bilgisayar programı",
+  "ad": "KayraPOS",
+  "ne": "Barkodlu satış, restoran adisyon, stok, veresiye, terazi ve yazarkasa programı",
+  "surum": "28.24",
+  "tarih": "2026-12-27",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/updates/KayraPOS_V28_24_Kurulum.exe",
+  "dugme": "Kurulumu indir"
+ },
+ {
+  "id": "m-360",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS 360",
+  "ne": "Patron, garson, kurye, saha ve fiyat gör bölümleri tek uygulamada",
+  "surum": "1.2",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20360.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "m-patron",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS Patron",
+  "ne": "Ciro, rapor ve stok takibi",
+  "surum": "5.1",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20Patron.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "m-garson",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS Garson",
+  "ne": "Masadan sipariş alma",
+  "surum": "5.1",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20Garson.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "m-kurye",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS Kurye",
+  "ne": "Paket teslim takibi",
+  "surum": "3.1",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20Kurye.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "m-saha",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS Saha",
+  "ne": "Saha satışı, tahsilat ve ziyaret",
+  "surum": "2.1",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20Saha.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "m-fiyat",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS Fiyat Gör",
+  "ne": "Barkod okutup fiyat görme",
+  "surum": "3.1",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20FiyatGor.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "m-caller",
+  "tur": "Telefon uygulaması",
+  "ad": "KayraPOS Caller ID",
+  "ne": "Arayan müşteriyi kasada gösterme",
+  "surum": "3.1",
+  "tarih": "2026-12-25",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20CallerID.apk",
+  "dugme": "APK indir"
+ },
+ {
+  "id": "gorevler",
+  "tur": "Web uygulaması",
+  "ad": "KayraPOS Görevler",
+  "ne": "Ekip işleri, eksikler, hatırlatmalar ve duyurular",
+  "tarih": "2026-12-28",
+  "link": "https://kayrapos-gorev.web.app/"
+ }
+]
