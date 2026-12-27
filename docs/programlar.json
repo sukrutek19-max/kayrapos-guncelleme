@@ -130,8 +130,8 @@
  {
   "id": "depo",
   "tur": "Seçili uygulamalar",
-  "ad": "Depo Yönetimi",
-  "ne": "Mal kabul, raflar, dükkana sevk ve stok",
+  "ad": "Dükkan",
+  "ne": "Satış, stok, tamir, teklif, fatura, ödeme ve borç takibi",
   "tarih": "2026-12-28",
   "link": "https://kayrapos-gorev.web.app/depo/"
  },
