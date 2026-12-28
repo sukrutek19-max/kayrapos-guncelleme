@@ -115,7 +115,7 @@
   "id": "ortak-medya",
   "tur": "Seçili uygulamalar",
   "ad": "Ortak Medya",
-  "ne": "Telefondan bilgisayara fotoğraf, video ve dosya aktarma",
+  "ne": "Bilgisayar, iPhone ve Android arasında fotoğraf, video ve dosya gönderme",
   "tarih": "2026-12-28",
   "link": "https://kayrapos-gorev.web.app/medya/"
  },
@@ -155,8 +155,72 @@
   "id": "hepsi",
   "tur": "Seçili uygulamalar",
   "ad": "Bütün uygulamalar",
-  "ne": "Tek girişle hepsinin listesi",
+  "ne": "Tek girişle hepsinin listesi. Paylaşma ve telefona kurma buradan",
   "tarih": "2026-12-28",
   "link": "https://kayrapos-gorev.web.app/uygulamalar/"
+ },
+ {
+  "id": "hesap",
+  "tur": "Yazılım araçları",
+  "ad": "Kayra Hesaplama Araçları",
+  "ne": "Site için 21 hesaplama ve seçim aracı",
+  "tarih": "2026-11-15",
+  "link": "https://kayrapos-gorev.web.app/sayfa/hesap/"
+ },
+ {
+  "id": "sasi",
+  "tur": "Yazılım araçları",
+  "ad": "Şasiden Parça Bul",
+  "ne": "Şase numarasından araç ve parça arama",
+  "tarih": "2026-10-12",
+  "link": "https://kayrapos-gorev.web.app/sayfa/sasi/"
+ },
+ {
+  "id": "kurtarpro",
+  "tur": "Yazılım araçları",
+  "ad": "KurtarPro",
+  "ne": "Şifre kurtarma merkezi sayfası",
+  "tarih": "2026-12-04",
+  "link": "https://kayrapos-gorev.web.app/sayfa/kurtarpro/"
+ },
+ {
+  "id": "iletisim",
+  "tur": "Web sayfası",
+  "ad": "Kayra Bilişim İletişim",
+  "ne": "Karekod ve NFC ile açılan dijital kartvizit",
+  "tarih": "2026-10-17",
+  "link": "https://kayrapos-gorev.web.app/sayfa/iletisim/"
+ },
+ {
+  "id": "yorum",
+  "tur": "Web sayfası",
+  "ad": "Kayra Yorum Kartı",
+  "ne": "Google yorum karekodu ve mesajları",
+  "tarih": "2026-10-14",
+  "link": "https://kayrapos-gorev.web.app/sayfa/yorum/"
+ },
+ {
+  "id": "anasayfa",
+  "tur": "Web sayfası",
+  "ad": "Kayra Bilişim ana sayfa denemesi",
+  "ne": "Hareketli banner ve iş kolları",
+  "tarih": "2026-11-25",
+  "link": "https://kayrapos-gorev.web.app/sayfa/anasayfa/"
+ },
+ {
+  "id": "banner",
+  "tur": "Web sayfası",
+  "ad": "Kayra Banner denemesi",
+  "ne": "Barkod ve kamera sahneleri",
+  "tarih": "2026-11-25",
+  "link": "https://kayrapos-gorev.web.app/sayfa/banner/"
+ },
+ {
+  "id": "indir",
+  "tur": "Web sayfası",
+  "ad": "Kayra Program İndir",
+  "ne": "Program indirme sayfası tasarımı",
+  "tarih": "2026-10-10",
+  "link": "https://kayrapos-gorev.web.app/sayfa/indir/"
  }
 ]
