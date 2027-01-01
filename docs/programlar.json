@@ -4,9 +4,9 @@
   "tur": "Bilgisayar programı",
   "ad": "KayraPOS",
   "ne": "Barkodlu satış, restoran adisyon, stok, veresiye, terazi ve yazarkasa programı",
-  "surum": "28.40",
+  "surum": "28.41",
   "tarih": "2027-01-01",
-  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/updates/KayraPOS_V28_40_Kurulum.exe",
+  "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/updates/KayraPOS_V28_41_Kurulum.exe",
   "dugme": "Kurulumu indir"
  },
  {
@@ -14,7 +14,7 @@
   "tur": "Telefon uygulaması",
   "ad": "KayraPOS 360",
   "ne": "Patron, garson, kurye, saha ve fiyat gör bölümleri tek uygulamada",
-  "surum": "1.3",
+  "surum": "1.4",
   "tarih": "2026-12-25",
   "link": "https://raw.githubusercontent.com/sukrutek19-max/kayrapos-guncelleme/main/docs/indir/KayraPOS%20360.apk",
   "dugme": "APK indir"
